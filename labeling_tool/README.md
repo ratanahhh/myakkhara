@@ -1,4 +1,4 @@
-# MyAkkhara — task-based Khmer text annotation
+# MyAkkhara — task-based Khmer text annotation (vibe-coding)
 
 This is a local Flask app with two independent task types:
 
@@ -6,8 +6,6 @@ This is a local Flask app with two independent task types:
 - **Text Transcription**: type the Khmer text for one cropped line at a time.
 
 ## 1. Install
-
-Python 3.10+ recommended.
 
 ```bash
 python -m venv .venv
@@ -24,7 +22,7 @@ pip install -r requirements.txt
 Put source images in a folder, then run:
 
 ```bash
-python import_images.py "C:/path/to/page_images" --images-per-task 10
+python import_images.py
 ```
 
 The script creates `EXT-...` tasks in `data/tasks/`. It tracks imported **filenames** in
@@ -36,7 +34,6 @@ Use unique filenames if different source folders may contain files with the same
 ```bash
 python server.py
 ```
-
 Open http://127.0.0.1:5000
 
 Choose **Line Extraction**, open a task, draw boxes around text lines, and save as you go.
@@ -47,7 +44,7 @@ Use **Create Cropped Lines** after annotating to write crops into `data/cropped_
 After making crops, run:
 
 ```bash
-python import_cropped_lines.py --lines-per-task 50
+python import_cropped_lines.py 
 ```
 
 This creates `TXT-...` tasks. Open **Text Transcription**, choose a task, and type each
@@ -65,5 +62,4 @@ Each task has an **Export ZIP** button:
 - Tasks are created by the Python import scripts, not by uploading files in the browser.
 - Import tracking is filename-based as requested. If you reuse filenames for different
   images, rename them before importing.
-- This is a local single-user starter version. It does not yet include user accounts,
-  simultaneous editing, undo/redo, or database-backed audit history.
+- This is a local single-user starter version only.
