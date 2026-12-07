@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyAkkhara — Text Annotation</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" id="homeLink"><span class="brand-mark">ក</span><span>MyAkkhara</span></a>
+  <div class="top-right"><span class="local-tag">LOCAL WORKSPACE</span></div>
+</header>
+
+<main id="dashboard" class="shell">
+
+  <section class="task-types">
+    <button class="type-card selected" data-type="extraction">
+      <span class="type-number">01 / IMAGE</span><span class="type-icon">▧</span>
+      <strong>Line Extraction</strong>
+      <span>Draw boxes around each line of text on a page image.</span>
+      <span class="card-bottom">VIEW TASKS <b>↗</b></span>
+    </button>
+    <button class="type-card" data-type="transcription">
+      <span class="type-number">02 / TEXT</span><span class="type-icon">ក</span>
+      <strong>Text Transcription</strong>
+      <span>Read one cropped line and enter its Khmer transcription.</span>
+      <span class="card-bottom">VIEW TASKS <b>↗</b></span>
+    </button>
+  </section>
+
+  <section class="task-section">
+    <div class="section-heading">
+      <div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="taskHeading">Line Extraction tasks</h2></div>
+      <span id="taskCount" class="count">0 TASKS</span>
+    </div>
+    <div id="taskList" class="task-list"></div>
+    <div id="emptyState" class="empty-state">
+      <div class="empty-icon">＋</div><h3>No tasks here yet</h3>
+      <p>Run the Python import script to create tasks from your image folder.</p>
+      <code>python import_images.py ./page_images --images-per-task 10</code>
+    </div>
+  </section>
+  <footer>MyAkkhara <span>·</span> A focused workspace for Khmer text data</footer>
+</main>
+
+<main id="workspace" class="workspace hidden">
+  <div class="workspace-head">
+    <button class="back-link" id="backBtn">← All tasks</button>
+    <div class="work-title"><p class="eyebrow" id="workType">LINE EXTRACTION</p><h1 id="workName">Task</h1></div>
+    <div class="work-actions">
+      <button class="btn light" id="prevBtn">← Previous</button>
+      <span id="itemCounter" class="counter">1 / 1</span>
+      <button class="btn light" id="nextBtn">Next →</button>
+      <button class="btn primary" id="saveBtn">Save</button>
+      <button class="btn light" id="cropBtn">Create Cropped Lines</button>
+      <a class="btn light" id="exportBtn" href="#">Export ZIP ↓</a>
+    </div>
+  </div>
+  <div class="work-area">
+    <section class="canvas-card" id="canvasCard">
+      <div class="canvas-toolbar" id="canvasToolbar"><span>DRAW A BOX AROUND EACH TEXT LINE</span><span>Drag on the image · Click a box to select · Delete to remove</span></div>
+      <div class="image-stage" id="imageStage"><canvas id="annotCanvas"></canvas></div>
+      <div class="canvas-foot"><span id="imageFilename"></span><span id="saveStatus">Not saved yet</span></div>
+    </section>
+    <aside class="side-panel">
+      <div id="extractPanel">
+        <p class="eyebrow">ANNOTATION GUIDE</p><h3>Line boxes</h3>
+        <p class="muted">Draw a separate rectangle around each handwritten or printed text line. Keep the box close to the line without cutting off characters.</p>
+        <div class="stat-block"><strong id="boxCount">0</strong><span>BOXES ON THIS PAGE</span></div>
+        <button class="btn light full" id="deleteBtn" disabled>Delete selected box</button>
+      </div>
+      <div id="transcribePanel" class="hidden">
+        <p class="eyebrow">TEXT LABEL</p><h3>Transcribe this line</h3>
+        <div class="crop-preview"><img id="linePreview" alt="Cropped text line"></div>
+        <label for="transcription">Khmer transcription</label>
+        <textarea id="transcription" lang="km" placeholder="វាយអត្ថបទខ្មែរនៅទីនេះ..." rows="5"></textarea>
+        <p class="muted small">Your text is saved when you move to another line or press Save.</p>
+      </div>
+      <div class="side-bottom"><span class="status-dot"></span> Changes are saved to your local project</div>
+    </aside>
+  </div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

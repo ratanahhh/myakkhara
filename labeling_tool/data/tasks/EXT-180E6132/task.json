@@ -1,0 +1,15 @@
+{
+  "id": "EXT-180E6132",
+  "name": "Line Extraction - paragraph_1",
+  "type": "extraction",
+  "paragraph_id": "paragraph_1",
+  "source_folder": "paragraph_1",
+  "items": [
+    "image_p1_01.jpg",
+    "image_p1_02.jpg",
+    "image_p1_03.jpg",
+    "image_p1_04.jpg"
+  ],
+  "created": "2026-12-05T17:08:33",
+  "completed": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "EXT-CDF9B61B",
+  "name": "Line Extraction - paragraph_04",
+  "type": "extraction",
+  "paragraph_id": "paragraph_04",
+  "source_folder": "paragraph_04",
+  "items": [
+    "image_p4_01.jpg",
+    "image_p4_02.jpg",
+    "image_p4_03.jpg",
+    "image_p4_04.jpg",
+    "image_p4_05.jpg"
+  ],
+  "created": "2026-12-05T17:08:33",
+  "completed": true
+}
